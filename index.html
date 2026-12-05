@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aquarium Keeper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">UNDERWATER CARE SIMULATOR</p>
+        <h1>🐠 Aquarium Keeper</h1>
+      </div>
+      <div class="top-actions">
+        <span id="levelBadge" class="level-badge">LEVEL 1</span>
+        <button id="pauseBtn" class="small-btn">Ⅱ Pause</button>
+        <button id="soundBtn" class="small-btn">🔊 Sound</button>
+      </div>
+    </header>
+
+    <section class="dashboard">
+      <div class="meter-card">
+        <div class="meter-heading"><span>🍤 Food</span><strong id="foodValue">75%</strong></div>
+        <div class="meter"><div id="foodBar" class="meter-fill food-fill"></div></div>
+      </div>
+      <div class="meter-card">
+        <div class="meter-heading"><span>🧽 Cleanliness</span><strong id="cleanValue">80%</strong></div>
+        <div class="meter"><div id="cleanBar" class="meter-fill clean-fill"></div></div>
+      </div>
+      <div class="meter-card">
+        <div class="meter-heading"><span>💧 Water quality</span><strong id="waterValue">85%</strong></div>
+        <div class="meter"><div id="waterBar" class="meter-fill water-fill"></div></div>
+      </div>
+    </section>
+
+    <section class="arena-wrap">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Aquarium game area"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="overlay-card">
+          <div class="bubble-icon">🐟</div>
+          <p class="eyebrow" id="overlayEyebrow">WELCOME, AQUARIUM KEEPER!</p>
+          <h2 id="overlayTitle">Keep your fish happy</h2>
+          <p id="overlayText">Balance food, cleanliness and water quality. Use the care buttons before any meter reaches zero.</p>
+          <button id="mainBtn" class="primary-btn">Start Level 1</button>
+        </div>
+      </div>
+      <div id="pauseCover" class="pause-cover hidden">
+        <div><h2>Game Paused</h2><p>Take a breath, keeper!</p></div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <button id="feedBtn" class="care-btn feed-btn"><span>🍤</span><b>Feed Fish</b><small>+ Food</small></button>
+      <button id="cleanBtn" class="care-btn clean-btn"><span>🧽</span><b>Clean Tank</b><small>+ Cleanliness</small></button>
+      <button id="filterBtn" class="care-btn filter-btn"><span>💧</span><b>Filter Water</b><small>+ Water quality</small></button>
+    </section>
+
+    <footer class="footer">
+      <p id="statusText">Tip: Keep all three meters above 30%.</p>
+      <p><span id="timer">00:00</span> <span class="dot">•</span> <span id="score">Score: 0</span></p>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
